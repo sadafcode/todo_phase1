@@ -89,13 +89,6 @@ def check_reminders(task_manager: TaskManager):
 def main():
     """Main function to run the interactive CLI application."""
     task_manager = TaskManager()
-    
-    task_manager.add_task("Buy groceries", "Milk, Bread", Priority.HIGH, "2025-12-15", ["home", "shopping"])
-    task_manager.add_task("Code feature", "Implement search", Priority.MEDIUM, (date.today() + timedelta(days=3)).strftime('%Y-%m-%d'), ["work", "coding"])
-    task_manager.add_task("Weekly report", "Generate and send sales report", Priority.HIGH, (date.today() + timedelta(days=1)).strftime('%Y-%m-%d'), ["work"], recurrence="weekly")
-    task_manager.mark_complete(1)
-
-    check_reminders(task_manager)
 
     while True:
         menu_text = Text(
