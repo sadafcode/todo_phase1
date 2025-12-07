@@ -1,55 +1,72 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- Sync Impact Report:
+Version change: None → 1.0.0
+Modified principles: None
+Added sections: None
+Removed sections: None
+Templates requiring updates:
+  - .specify/templates/plan-template.md: ✅ updated
+  - .specify/templates/spec-template.md: ✅ updated
+  - .specify/templates/tasks-template.md: ✅ updated
+  - .specify/templates/commands/sp.constitution.md: ✅ updated
+  - .specify/templates/commands/sp.adr.md: ✅ updated
+  - .specify/templates/commands/sp.analyze.md: ✅ updated
+  - .specify/templates/commands/sp.checklist.md: ✅ updated
+  - .specify/templates/commands/sp.clarify.md: ✅ updated
+  - .specify/templates/commands/sp.git.commit_pr.md: ✅ updated
+  - .specify/templates/commands/sp.implement.md: ✅ updated
+  - .specify/templates/commands/sp.phr.md: ✅ updated
+  - .specify/templates/commands/sp.plan.md: ✅ updated
+  - .specify/templates/commands/sp.specify.md: ✅ updated
+  - .specify/templates/commands/sp.tasks.md: ✅ updated
+  - README.md: ⚠ pending
+  - CLAUDE.md: ⚠ pending
+Follow-up TODOs: None
+-->
+# The Evolution of Todo Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Authoritative Source Mandate
+Agents MUST prioritize and use MCP tools and CLI commands for all information gathering and task execution. NEVER assume a solution from internal knowledge; all methods require external verification.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Execution Flow
+Treat MCP servers as first-class tools for discovery, verification, execution, and state capture. PREFER CLI interactions (running commands and capturing outputs) over manual file creation or reliance on internal knowledge.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Knowledge Capture (PHR)
+Record every user input verbatim in a Prompt History Record (PHR) after every user message. Do not truncate; preserve full multiline input. PHR routing: Constitution → `history/prompts/constitution/`, Feature-specific → `history/prompts/<feature-name>/`, General → `history/prompts/general/`.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Explicit ADR Suggestions
+When significant architectural decisions are made, suggest documenting with: "📋 Architectural decision detected: <brief> — Document reasoning and tradeoffs? Run `/sp.adr <decision-title>`". Wait for user consent; never auto‑create the ADR.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Human as Tool Strategy
+Invoke the user for input when encountering ambiguous requirements, unforeseen dependencies, architectural uncertainty, or at completion checkpoints.
 
-### [PRINCIPLE_6_NAME]
+### Clarify and Plan First
+Keep business understanding separate from technical plan and carefully architect and implement. Do not invent APIs, data, or contracts; ask targeted clarifiers if missing.
 
+### Smallest Viable Diff
+Never hardcode secrets or tokens; use `.env` and docs. Prefer the smallest viable diff; do not refactor unrelated code.
 
-[PRINCIPLE__DESCRIPTION]
+### Code References
+Cite existing code with code references (start:end:path); propose new code in fenced blocks. Keep reasoning private; output only decisions, artifacts, and justifications.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Clean Code Principles
+Follow clean code principles and proper Python project structure as outlined in the project requirements for the "The Evolution of Todo" project.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Project Goals
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+The primary goal of "The Evolution of Todo" project is for students to act as Product Architects, using AI to build progressively complex software without writing boilerplate code.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Technology Stack
+
+The project will use the following technology stack:
+- UV
+- Python 3.13+
+- Claude Code
+- Spec-Kit Plus
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other practices. Amendments require documentation, approval, and a migration plan. All PRs/reviews must verify compliance. Complexity must be justified.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-07 | **Last Amended**: 2025-12-07
